@@ -1,0 +1,2317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Hadir Dosen Dpk — Universitas Nurul Jadid</title>
+  <meta name="description" content="Aplikasi Daftar Hadir Dosen Dpk Universitas Nurul Jadid Paiton Probolinggo lengkap dengan No, Nama, Tanggal, Kehadiran (H/I/S/A), cetak PDF A4 Landscape, dan export Excel." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b365d' stroke='%23d4a017' stroke-width='4'/%3E%3Ctext x='32' y='38' font-family='Arial,sans-serif' font-size='16' font-weight='700' fill='%23fde68a' text-anchor='middle'%3EUJ%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --primary: #1b365d;
+      --primary-hover: #142a4a;
+      --accent: #d4a017;
+      --weekend: #ffc000;
+      --holiday: #fde68a;
+      --bg: #eef2f6;
+      --surface: #ffffff;
+      --border-ui: #cbd5e1;
+      --text: #0f172a;
+      --muted: #64748b;
+      --h-bg: #dcfce7;
+      --h-fg: #166534;
+      --i-bg: #dbeafe;
+      --i-fg: #1e40af;
+      --s-bg: #ffedd5;
+      --s-fg: #9a3412;
+      --a-bg: #fee2e2;
+      --a-fg: #991b1b;
+      --radius: 10px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    /* ===== TOP APP BAR (SCREEN ONLY) ===== */
+    .app-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .app-header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      color: #fde68a;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== BUTTONS & INPUTS ===== */
+    button, .btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-ui);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    button:hover, .btn:hover {
+      background: #f8fafc;
+      border-color: #94a3b8;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: #b88a12;
+      color: #111827;
+    }
+
+    .btn-primary:hover {
+      background: #e5b020;
+      border-color: #a1790e;
+    }
+
+    .btn-navy {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .btn-ghost-dark:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-danger {
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .btn-danger:hover {
+      background: #fee2e2;
+      border-color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      border-radius: 5px;
+    }
+
+    select, input[type="text"], input[type="number"], input[type="date"] {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 9px;
+      border: 1px solid var(--border-ui);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.12);
+    }
+
+    /* ===== WORKSPACE CONTAINER ===== */
+    .workspace {
+      max-width: 1360px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* ===== CONTROL PANEL ===== */
+    .panel {
+      background: var(--surface);
+      border: 1px solid #dbe2ea;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .control-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    /* Status Brush Pills */
+    .brush-group {
+      display: inline-flex;
+      background: #f1f5f9;
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .brush-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      color: #334155;
+    }
+
+    .brush-btn:hover {
+      background: #e2e8f0;
+      border-color: transparent;
+    }
+
+    .brush-btn.active {
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+      border-color: currentColor;
+    }
+
+    .brush-btn[data-brush="cycle"].active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .brush-btn[data-brush="H"].active { background: var(--h-bg); color: var(--h-fg); border-color: #86efac; }
+    .brush-btn[data-brush="I"].active { background: var(--i-bg); color: var(--i-fg); border-color: #93c5fd; }
+    .brush-btn[data-brush="S"].active { background: var(--s-bg); color: var(--s-fg); border-color: #fdba74; }
+    .brush-btn[data-brush="A"].active { background: var(--a-bg); color: var(--a-fg); border-color: #fca5a5; }
+    .brush-btn[data-brush=""].active { background: #e2e8f0; color: #0f172a; border-color: #94a3b8; }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-card.stat-h { border-left: 4px solid #16a34a; }
+    .stat-card.stat-i { border-left: 4px solid #2563eb; }
+    .stat-card.stat-s { border-left: 4px solid #ea580c; }
+    .stat-card.stat-a { border-left: 4px solid #dc2626; }
+    .stat-card.stat-pct { border-left: 4px solid var(--primary); }
+
+    /* Collapsible Hint */
+    .hint-bar {
+      font-size: 12px;
+      color: #475569;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: 7px;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .save-status {
+      font-size: 11.5px;
+      color: #15803d;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ===== PAPER SHEET (DOCUMENT VIEW & PRINT VIEW) ===== */
+    .sheet-scroll {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+
+    .paper-sheet {
+      background: #fff;
+      box-shadow: var(--shadow);
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      padding: 28px 26px 32px;
+      min-width: 1080px;
+      color: #000;
+    }
+
+    /* Document Kop Header */
+    .doc-kop {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .kop-logo-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      cursor: pointer;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+
+    .kop-logo-wrap:hover::after {
+      content: "Ganti Logo";
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      color: #fff;
+      font-size: 10.5px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .kop-logo-wrap img, .kop-logo-wrap svg {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .kop-text {
+      text-align: center;
+      font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+    }
+
+    .kop-line-1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin: 0;
+      color: #000;
+    }
+
+    .kop-line-2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin: 2px 0;
+      color: #000;
+    }
+
+    .kop-line-3 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin: 2px 0 0;
+      color: #000;
+      text-transform: uppercase;
+    }
+
+    .kop-spacer {
+      width: 82px;
+      flex-shrink: 0;
+    }
+
+    /* Attendance Table */
+    .att-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-family: "Calibri", "Segoe UI", Arial, sans-serif;
+      color: #000;
+    }
+
+    .att-table th,
+    .att-table td {
+      border: 1px solid #000;
+      padding: 2px 1px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .att-table thead tr:first-child th {
+      border-top: 2px solid #000;
+    }
+
+    .att-table .col-no {
+      width: 34px;
+      border-left: 2px solid #000;
+    }
+
+    .att-table .col-nama {
+      width: 240px;
+    }
+
+    .att-table .col-date {
+      width: 24px;
+    }
+
+    .att-table .col-ket {
+      width: 28px;
+    }
+
+    .att-table .col-ket-last {
+      border-right: 2px solid #000;
+    }
+
+    .att-table .col-action {
+      width: 90px;
+      border: none;
+      background: transparent !important;
+      padding-left: 6px;
+      text-align: left;
+    }
+
+    .att-table thead th {
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff;
+      line-height: 1.2;
+    }
+
+    .att-table thead th.date-header {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 0;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.1;
+    }
+
+    .att-table thead th.date-header:hover {
+      background: #e2e8f0;
+    }
+
+    .att-table thead th.date-header.weekend:hover {
+      background: #eab308;
+    }
+
+    .day-abbr {
+      display: block;
+      font-size: 8px;
+      font-weight: 600;
+      color: #475569;
+      margin-top: 1px;
+    }
+
+    body.hide-day-abbr .day-abbr {
+      display: none;
+    }
+
+    .att-table thead tr:last-child th {
+      border-bottom: 1.5px solid #000;
+    }
+
+    .att-table tbody tr {
+      height: 36px;
+    }
+
+    .att-table tbody tr:last-child td:not(.col-action) {
+      border-bottom: 2px solid #000;
+    }
+
+    .att-table td.cell-no {
+      font-size: 12.5px;
+      font-weight: 500;
+      border-left: 2px solid #000;
+    }
+
+    .att-table td.cell-nama {
+      text-align: left;
+      padding: 3px 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .att-table td.cell-nama:hover {
+      background: #f8fafc;
+    }
+
+    .nama-sub {
+      display: block;
+      font-size: 10px;
+      color: #475569;
+      line-height: 1.15;
+    }
+
+    .att-table td.att-cell {
+      cursor: pointer;
+      user-select: none;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 0;
+      position: relative;
+      transition: background 0.1s ease;
+    }
+
+    .att-table td.att-cell:hover {
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      z-index: 2;
+    }
+
+    .att-table .weekend {
+      background-color: var(--weekend) !important;
+    }
+
+    .att-table .holiday {
+      background-color: var(--holiday) !important;
+    }
+
+    .att-table td.att-cell.st-H {
+      color: #14532d;
+    }
+    .att-table td.att-cell.st-H:not(.weekend):not(.holiday) {
+      background: #f0fdf4;
+    }
+    .att-table td.att-cell.st-I {
+      background: #dbeafe !important;
+      color: #1e40af;
+    }
+    .att-table td.att-cell.st-S {
+      background: #ffedd5 !important;
+      color: #9a3412;
+    }
+    .att-table td.att-cell.st-A {
+      background: #fee2e2 !important;
+      color: #991b1b;
+    }
+
+    .paraf-img {
+      width: 21px;
+      height: 27px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      pointer-events: none;
+    }
+
+    .att-table td.ket-cell {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #fafafa;
+    }
+
+    .att-table td.ket-zero {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+
+    .att-table td.ket-h { color: #166534; }
+    .att-table td.ket-i { color: #1d4ed8; }
+    .att-table td.ket-s { color: #c2410c; }
+    .att-table td.ket-a { color: #b91c1c; }
+
+    .row-actions {
+      display: flex;
+      gap: 3px;
+      opacity: 0.7;
+      transition: opacity 0.15s;
+    }
+
+    tr:hover .row-actions {
+      opacity: 1;
+    }
+
+    .icon-btn {
+      padding: 2px 5px;
+      font-size: 11px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .icon-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .icon-btn.del:hover {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-color: #fca5a5;
+    }
+
+    /* Footer Total Row (optional screen summary) */
+    .att-table tfoot td {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f1f5f9;
+      border-top: 2px solid #000;
+      border-bottom: 2px solid #000;
+      padding: 4px 2px;
+    }
+
+    .att-table tfoot td.label-total {
+      text-align: right;
+      padding-right: 10px;
+      border-left: 2px solid #000;
+    }
+
+    /* Document Signature Footer */
+    .doc-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      font-family: "Times New Roman", Times, Georgia, serif;
+      color: #000;
+      font-size: 14px;
+    }
+
+    .sig-block {
+      min-width: 240px;
+      line-height: 1.45;
+    }
+
+    .sig-image-box {
+      height: 82px;
+      margin: 4px 0;
+      display: flex;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .sig-image-box:hover {
+      background: rgba(241, 245, 249, 0.8);
+      outline: 1px dashed #94a3b8;
+    }
+
+    .sig-image-box img {
+      max-height: 88px;
+      max-width: 220px;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .sig-placeholder {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11px;
+      color: #64748b;
+      border: 1px dashed #cbd5e1;
+      border-radius: 6px;
+      padding: 12px 16px;
+      background: #f8fafc;
+    }
+
+    .sig-name {
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.2px;
+    }
+
+    .legend-box {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 11.5px;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      min-width: 230px;
+    }
+
+    .legend-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #0f172a;
+      font-size: 11.5px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      gap: 4px 16px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #64748b;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    .swatch-h { background: #f0fdf4; color: #166534; }
+    .swatch-i { background: #dbeafe; color: #1e40af; }
+    .swatch-s { background: #ffedd5; color: #9a3412; }
+    .swatch-a { background: #fee2e2; color: #991b1b; }
+    .swatch-wk { background: var(--weekend); }
+    .swatch-hl { background: var(--holiday); }
+
+    /* ===== MODAL ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+      border: 1px solid #e2e8f0;
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--primary);
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f8fafc;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field small {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    /* Canvas paraf pad */
+    .pad-wrap {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    #parafCanvas {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .pad-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    .empty-state {
+      padding: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* ===== PRINT STYLES (A4 LANDSCAPE EXACT MATCH) ===== */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm 10mm 10mm 10mm;
+      }
+
+      html, body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      .app-header,
+      .panel,
+      .col-action,
+      .sig-placeholder,
+      .legend-box,
+      .toast,
+      .modal-backdrop {
+        display: none !important;
+      }
+
+      .workspace {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+
+      .sheet-scroll {
+        overflow: visible !important;
+        padding: 0 !important;
+      }
+
+      .paper-sheet {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 6mm 2mm 0 !important;
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+
+      .doc-kop {
+        margin-bottom: 14px !important;
+      }
+
+      .kop-logo-wrap:hover::after {
+        display: none !important;
+      }
+
+      .att-table {
+        width: 100% !important;
+      }
+
+      .att-table .col-nama {
+        width: 225px !important;
+      }
+
+      .att-table .col-date {
+        width: auto !important;
+      }
+
+      .att-table .col-no {
+        width: 30px !important;
+      }
+
+      .att-table .col-ket {
+        width: 25px !important;
+      }
+
+      .att-table tbody tr {
+        height: 34px !important;
+      }
+
+      .att-table td.att-cell.st-H:not(.weekend):not(.holiday) {
+        background: #fff !important;
+      }
+
+      .att-table td.ket-cell {
+        background: #fff !important;
+      }
+
+      .att-table td.ket-zero {
+        color: transparent !important;
+      }
+
+      .att-table tfoot {
+        display: none !important;
+      }
+
+      .att-table .weekend {
+        background-color: #ffc000 !important;
+      }
+
+      .att-table .holiday {
+        background-color: #fde68a !important;
+      }
+
+      .att-table thead th.date-header {
+        cursor: default !important;
+      }
+
+      .day-abbr {
+        display: none !important;
+      }
+
+      .sig-image-box {
+        border: none !important;
+        outline: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+
+      .doc-footer {
+        margin-top: 20px !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="app-header no-print">
+    <div class="app-header-inner">
+      <div class="brand">
+        <div class="brand-badge">UNUJA</div>
+        <div>
+          <div class="brand-title">Daftar Hadir Dosen Dpk</div>
+          <div class="brand-sub">Universitas Nurul Jadid Paiton Probolinggo — Tersimpan otomatis di browser</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost-dark" onclick="openSettingsModal()" title="Ubah judul, institusi, penandatangan, logo & stempel">
+          ⚙️ Pengaturan Dokumen
+        </button>
+        <button class="btn-ghost-dark" onclick="exportExcel()" title="Unduh format Excel (.xls) lengkap dengan rumus COUNTIF">
+          📊 Export Excel
+        </button>
+        <button class="btn-ghost-dark" onclick="exportCSV()" title="Unduh data CSV">
+          📄 CSV
+        </button>
+        <button class="btn-ghost-dark" onclick="backupJSON()" title="Simpan cadangan semua bulan ke file JSON">
+          💾 Backup
+        </button>
+        <button class="btn-ghost-dark" onclick="triggerImportJSON()" title="Pulihkan data dari file JSON">
+          📂 Restore
+        </button>
+        <button class="btn-primary" onclick="window.print()" title="Cetak atau simpan sebagai PDF (A4 Landscape)">
+          🖨️ Cetak / PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- CONTROL PANEL -->
+    <section class="panel no-print">
+      <div class="toolbar-row">
+        <div class="control-group">
+          <span class="control-label">Periode:</span>
+          <button class="btn-sm" onclick="shiftMonth(-1)" title="Bulan sebelumnya">◀</button>
+          <select id="monthSelect" onchange="onPeriodChange()"></select>
+          <input type="number" id="yearInput" min="2000" max="2100" style="width: 82px;" onchange="onPeriodChange()" />
+          <button class="btn-sm" onclick="shiftMonth(1)" title="Bulan berikutnya">▶</button>
+        </div>
+
+        <div class="control-group">
+          <button class="btn-navy" onclick="openDosenModal()">➕ Tambah Dosen</button>
+          <button onclick="fillAllWorkingDays()" title="Isi semua tanggal kerja yang masih kosong dengan Hadir (H)">
+            ✓ Isi Hadir Kosong
+          </button>
+          <button class="btn-danger" onclick="clearCurrentMonth()" title="Kosongkan semua kehadiran pada bulan ini">
+            🗑️ Reset Bulan
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="control-group">
+          <span class="control-label">Kuas Klik:</span>
+          <div class="brush-group" id="brushGroup">
+            <button class="brush-btn active" data-brush="H" onclick="setBrush('H')">✓ Hadir (H)</button>
+            <button class="brush-btn" data-brush="I" onclick="setBrush('I')">I — Izin</button>
+            <button class="brush-btn" data-brush="S" onclick="setBrush('S')">S — Sakit</button>
+            <button class="brush-btn" data-brush="A" onclick="setBrush('A')">A — Alpha</button>
+            <button class="brush-btn" data-brush="" onclick="setBrush('')">✕ Kosong</button>
+            <button class="brush-btn" data-brush="cycle" onclick="setBrush('cycle')" title="Klik berulang untuk berganti status">↻ Siklus</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Tampilan Hadir:</span>
+          <select id="displayModeSelect" onchange="onDisplayModeChange()">
+            <option value="check">Centang (✓)</option>
+            <option value="H">Huruf (H)</option>
+            <option value="paraf">Paraf Digital / ✓</option>
+          </select>
+
+          <label class="checkbox-row" style="margin-left: 6px;">
+            <input type="checkbox" id="showColH" onchange="onToggleOpt()" />
+            Kolom <b>H</b>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="showDayAbbr" onchange="onToggleOpt()" />
+            Nama Hari
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="showLegendPrint" onchange="onToggleOpt()" />
+            Legenda
+          </label>
+        </div>
+      </div>
+
+      <!-- LIVE STATS -->
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="hint-bar">
+        <div>
+          💡 <b>Tips:</b> Klik sel tanggal untuk mengisi kehadiran. Klik <b>angka tanggal</b> di header untuk menandai/membatalkan <b>Hari Libur</b>. Klik <b>nama dosen</b> untuk edit nama &amp; paraf digital.
+        </div>
+        <span class="save-status" id="saveStatus">● Tersimpan otomatis</span>
+      </div>
+    </section>
+
+    <!-- DOCUMENT / PAPER SHEET -->
+    <div class="sheet-scroll">
+      <section class="paper-sheet" id="paperSheet">
+        <!-- KOP -->
+        <div class="doc-kop">
+          <div class="kop-logo-wrap" onclick="triggerLogoUpload()" title="Klik untuk mengganti logo universitas">
+            <div id="kopLogoContainer"></div>
+          </div>
+          <div class="kop-text">
+            <p class="kop-line-1" id="docTitle1">DAFTAR HADIR DOSEN Dpk</p>
+            <p class="kop-line-2" id="docTitle2">UNIVERSITAS NURUL JADID PAITON PROBOLINGGO</p>
+            <p class="kop-line-3" id="docTitle3">BULAN OKTOBER 2026</p>
+          </div>
+          <div class="kop-spacer"></div>
+        </div>
+
+        <!-- TABLE -->
+        <table class="att-table" id="attTable">
+          <thead id="attHead"></thead>
+          <tbody id="attBody"></tbody>
+          <tfoot id="attFoot"></tfoot>
+        </table>
+
+        <!-- FOOTER / PENGESAHAN -->
+        <div class="doc-footer">
+          <div class="sig-block">
+            <div id="docCityDate">Probolinggo, 01 Nopember 2026</div>
+            <div id="docSignerRole">Dekan Teknik,</div>
+            <div class="sig-image-box" onclick="triggerSignatureUpload()" title="Klik untuk upload tanda tangan / stempel resmi">
+              <div id="docSigContainer"></div>
+            </div>
+            <div class="sig-name" id="docSignerName">ZAINAL ARIFIN , M.Kom</div>
+          </div>
+
+          <div class="legend-box" id="legendBox">
+            <div class="legend-title">Keterangan Kode Kehadiran</div>
+            <div class="legend-grid">
+              <div class="legend-item"><span class="swatch swatch-h">✓</span> Hadir (H)</div>
+              <div class="legend-item"><span class="swatch swatch-wk"></span> Sabtu / Minggu</div>
+              <div class="legend-item"><span class="swatch swatch-i">I</span> Izin</div>
+              <div class="legend-item"><span class="swatch swatch-hl"></span> Libur Nasional</div>
+              <div class="legend-item"><span class="swatch swatch-s">S</span> Sakit</div>
+              <div class="legend-item"><span class="swatch swatch-a">A</span> Alpha</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- HIDDEN FILE INPUTS -->
+  <input type="file" id="logoFileInput" class="hidden-input" accept="image/*" onchange="handleLogoFile(event)" />
+  <input type="file" id="sigFileInput" class="hidden-input" accept="image/*" onchange="handleSignatureFile(event)" />
+  <input type="file" id="parafFileInput" class="hidden-input" accept="image/*" onchange="handleParafFile(event)" />
+  <input type="file" id="jsonFileInput" class="hidden-input" accept=".json,application/json" onchange="handleImportJSON(event)" />
+
+  <!-- MODAL: TAMBAH / EDIT DOSEN -->
+  <div class="modal-backdrop" id="dosenModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="dosenModalTitle">Tambah Dosen</span>
+        <button class="btn-sm" onclick="closeModal('dosenModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="dosenIdInput" />
+        <div class="field">
+          <label for="dosenNameInput">Nama Lengkap &amp; Gelar *</label>
+          <input type="text" id="dosenNameInput" placeholder="Contoh: Abdul Karim, S.Kom, M.T" />
+        </div>
+        <div class="field">
+          <label for="dosenSubInput">NIDN / NIP / Keterangan (opsional)</label>
+          <input type="text" id="dosenSubInput" placeholder="Boleh dikosongkan agar sesuai format asli" />
+        </div>
+        <div class="field">
+          <label>Paraf Digital (opsional — tampil saat mode "Paraf Digital")</label>
+          <div class="pad-wrap">
+            <canvas id="parafCanvas" width="320" height="110"></canvas>
+            <div class="pad-actions">
+              <button type="button" class="btn-sm" onclick="clearParafCanvas()">Bersihkan</button>
+              <button type="button" class="btn-sm" onclick="document.getElementById('parafFileInput').click()">📁 Upload Gambar Paraf</button>
+              <span id="parafStatus" style="font-size:11px; color:#64748b;">Gambar langsung di kotak atas</span>
+            </div>
+          </div>
+          <small>Tip: gunakan mouse atau layar sentuh untuk membuat paraf, lalu pilih Tampilan Hadir → Paraf Digital.</small>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('dosenModal')">Batal</button>
+        <button class="btn-navy" onclick="saveDosen()">Simpan Dosen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: PENGATURAN DOKUMEN -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Pengaturan Dokumen &amp; Pengesahan</span>
+        <button class="btn-sm" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="setTitle1">Judul Baris 1</label>
+          <input type="text" id="setTitle1" />
+        </div>
+        <div class="field">
+          <label for="setTitle2">Nama Universitas / Baris 2</label>
+          <input type="text" id="setTitle2" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="setCity">Kota Pengesahan</label>
+            <input type="text" id="setCity" />
+          </div>
+          <div class="field">
+            <label for="setSignDate">Tanggal Pengesahan (bulan ini)</label>
+            <input type="text" id="setSignDate" placeholder="Kosongkan untuk otomatis tgl 1 bln berikutnya" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="setSignerRole">Jabatan Penandatangan</label>
+            <input type="text" id="setSignerRole" />
+          </div>
+          <div class="field">
+            <label for="setSignerName">Nama Penandatangan</label>
+            <input type="text" id="setSignerName" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Logo Universitas</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm" onclick="triggerLogoUpload()">Upload Logo</button>
+              <button type="button" class="btn-sm btn-danger" onclick="removeLogo()">Reset Default</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Tanda Tangan &amp; Stempel</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm" onclick="triggerSignatureUpload()">Upload TTD/Stempel</button>
+              <button type="button" class="btn-sm btn-danger" onclick="removeSignature()">Hapus</button>
+            </div>
+          </div>
+        </div>
+        <small style="color:#64748b;">Catatan: Semua gambar disimpan secara lokal di browser Anda agar tetap tampil meski tanpa internet.</small>
+      </div>
+      <div class="modal-footer">
+        <button onclick="closeModal('settingsModal')">Tutup</button>
+        <button class="btn-navy" onclick="saveSettings()">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "unuja_absensi_dosen_dpk_v1";
+
+    const MONTH_NAMES = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    const MONTH_NAMES_SIGN = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "Nopember", "Desember"
+    ];
+
+    const DAY_ABBR = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+    const STATUS_ORDER = ["", "H", "I", "S", "A"];
+
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Universitas">
+        <circle cx="60" cy="60" r="56" fill="#fff" stroke="#d4a017" stroke-width="5"/>
+        <circle cx="60" cy="60" r="46" fill="#fff" stroke="#1b365d" stroke-width="2.5"/>
+        <defs>
+          <path id="topArc" d="M 18,60 A 42,42 0 0,1 102,60" />
+          <path id="botArc" d="M 12,60 A 48,48 0 0,0 108,60" />
+        </defs>
+        <text font-size="8.0" font-weight="700" fill="#1b365d" font-family="Arial, sans-serif">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">UNIVERSITAS NURUL JADID</textPath>
+        </text>
+        <text font-size="7.2" font-weight="700" fill="#1b365d" font-family="Arial, sans-serif">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">★ PAITON PROBOLINGGO ★</textPath>
+        </text>
+        <g transform="translate(60,60)">
+          <circle r="24" fill="#1b365d"/>
+          <path d="M0,-20 C7,-12 7,-4 0,0 C-7,-4 -7,-12 0,-20Z" fill="#fff"/>
+          <path d="M19,-6 C13,3 5,5 0,0 C2,-8 9,-11 19,-6Z" fill="#fff"/>
+          <path d="M12,17 C2,14 -1,6 0,0 C8,0 13,6 12,17Z" fill="#fff"/>
+          <path d="M-12,17 C-13,6 -8,0 0,0 C1,6 -2,14 -12,17Z" fill="#fff"/>
+          <path d="M-19,-6 C-9,-11 -2,-8 0,0 C-5,5 -13,3 -19,-6Z" fill="#fff"/>
+          <circle r="5" fill="#d4a017"/>
+        </g>
+      </svg>
+    `;
+
+    function createDefaultState() {
+      const octRecords = {
+        "d1": {},
+        "d2": {}
+      };
+      // Pre-fill Oktober 2026 working days matching the uploaded PDF (days 1-31, weekends yellow)
+      for (let d = 1; d <= 31; d++) {
+        const dow = new Date(2026, 9, d).getDay();
+        if (dow !== 0 && dow !== 6) {
+          octRecords.d1[d] = "H";
+          octRecords.d2[d] = "H";
+        }
+      }
+      return {
+        settings: {
+          title1: "DAFTAR HADIR DOSEN Dpk",
+          title2: "UNIVERSITAS NURUL JADID PAITON PROBOLINGGO",
+          city: "Probolinggo",
+          signerRole: "Dekan Teknik,",
+          signerName: "ZAINAL ARIFIN , M.Kom",
+          logoData: "",
+          sigData: ""
+        },
+        ui: {
+          year: 2026,
+          month: 9, // 0-indexed (9 = Oktober)
+          brush: "H",
+          displayMode: "check",
+          showColH: true,
+          showDayAbbr: true,
+          showLegend: true
+        },
+        dosen: [
+          { id: "d1", name: "Abdul Karim, S.Kom, M.T", sub: "", paraf: "" },
+          { id: "d2", name: "Anis Yusrotun Nadhiroh, S.Kom, M.MT", sub: "", paraf: "" }
+        ],
+        months: {
+          "2026-10": {
+            signDateOverride: "01 Nopember 2026",
+            holidays: [],
+            records: octRecords
+          }
+        }
+      };
+    }
+
+    let state = loadState();
+    let parafDirty = false;
+    let parafTempData = "";
+    let isDrawing = false;
+    let lastPt = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.settings || !Array.isArray(parsed.dosen)) {
+          return createDefaultState();
+        }
+        parsed.ui = Object.assign({
+          year: 2026, month: 9, brush: "H", displayMode: "check",
+          showColH: true, showDayAbbr: true, showLegend: true
+        }, parsed.ui || {});
+        parsed.months = parsed.months || {};
+        return parsed;
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const el = document.getElementById("saveStatus");
+        if (el) {
+          const now = new Date();
+          const hh = String(now.getHours()).padStart(2, "0");
+          const mm = String(now.getMinutes()).padStart(2, "0");
+          const ss = String(now.getSeconds()).padStart(2, "0");
+          el.textContent = `● Tersimpan otomatis (${hh}:${mm}:${ss})`;
+        }
+      } catch (e) {
+        showToast("Gagal menyimpan otomatis (penyimpanan browser penuh).");
+      }
+    }
+
+    function monthKey(y, m) {
+      return `${y}-${String(m + 1).padStart(2, "0")}`;
+    }
+
+    function getMonthData(y, m) {
+      const k = monthKey(y, m);
+      if (!state.months[k]) {
+        state.months[k] = { signDateOverride: "", holidays: [], records: {} };
+      }
+      if (!Array.isArray(state.months[k].holidays)) state.months[k].holidays = [];
+      if (!state.months[k].records) state.months[k].records = {};
+      return state.months[k];
+    }
+
+    function daysInMonth(y, m) {
+      return new Date(y, m + 1, 0).getDate();
+    }
+
+    function isWeekend(y, m, d) {
+      const dow = new Date(y, m, d).getDay();
+      return dow === 0 || dow === 6;
+    }
+
+    function defaultSignDate(y, m) {
+      const nextMonth = m === 11 ? 0 : m + 1;
+      const nextYear = m === 11 ? y + 1 : y;
+      return `01 ${MONTH_NAMES_SIGN[nextMonth]} ${nextYear}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // ===== INIT =====
+    function init() {
+      const ms = document.getElementById("monthSelect");
+      ms.innerHTML = MONTH_NAMES.map((n, i) => `<option value="${i}">${n}</option>`).join("");
+      ms.value = state.ui.month;
+      document.getElementById("yearInput").value = state.ui.year;
+      document.getElementById("displayModeSelect").value = state.ui.displayMode;
+      document.getElementById("showColH").checked = state.ui.showColH;
+      document.getElementById("showDayAbbr").checked = state.ui.showDayAbbr;
+      document.getElementById("showLegendPrint").checked = state.ui.showLegend;
+
+      setupParafCanvas();
+      render();
+    }
+
+    // ===== RENDER =====
+    function render() {
+      const { year, month, brush, displayMode, showColH, showDayAbbr, showLegend } = state.ui;
+      const totalDays = daysInMonth(year, month);
+      const mData = getMonthData(year, month);
+
+      // Update UI classes & controls
+      document.body.classList.toggle("hide-day-abbr", !showDayAbbr);
+      document.getElementById("legendBox").style.display = showLegend ? "block" : "none";
+      document.getElementById("monthSelect").value = month;
+      document.getElementById("yearInput").value = year;
+
+      document.querySelectorAll(".brush-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.brush === brush);
+      });
+
+      // Header Kop
+      const logoEl = document.getElementById("kopLogoContainer");
+      logoEl.innerHTML = state.settings.logoData
+        ? `<img src="${state.settings.logoData}" alt="Logo" />`
+        : DEFAULT_LOGO_SVG;
+
+      document.getElementById("docTitle1").textContent = state.settings.title1;
+      document.getElementById("docTitle2").textContent = state.settings.title2;
+      document.getElementById("docTitle3").textContent = `BULAN ${MONTH_NAMES[month].toUpperCase()} ${year}`;
+
+      // Signature footer
+      const signDate = mData.signDateOverride || defaultSignDate(year, month);
+      document.getElementById("docCityDate").textContent = `${state.settings.city}, ${signDate}`;
+      document.getElementById("docSignerRole").textContent = state.settings.signerRole;
+      document.getElementById("docSignerName").textContent = state.settings.signerName;
+
+      const sigEl = document.getElementById("docSigContainer");
+      sigEl.innerHTML = state.settings.sigData
+        ? `<img src="${state.settings.sigData}" alt="Tanda tangan dan stempel" />`
+        : `<div class="sig-placeholder">+ Upload Tanda Tangan / Stempel (kosong saat cetak jika belum di-upload)</div>`;
+
+      // Build table head
+      const ketCols = showColH ? 4 : 3;
+      let headHtml = `
+        <tr>
+          <th class="col-no" rowspan="2">NO</th>
+          <th class="col-nama" rowspan="2">NAMA</th>
+          <th colspan="${totalDays}">TANGGAL</th>
+          <th colspan="${ketCols}" class="col-ket-last">KETERANGAN</th>
+          <th class="col-action no-print" rowspan="2"></th>
+        </tr>
+        <tr>
+      `;
+
+      let workingDays = 0;
+      for (let d = 1; d <= totalDays; d++) {
+        const wk = isWeekend(year, month, d);
+        const hl = mData.holidays.includes(d);
+        if (!wk && !hl) workingDays++;
+        const dow = new Date(year, month, d).getDay();
+        const cls = ["date-header", "col-date"];
+        if (wk) cls.push("weekend");
+        else if (hl) cls.push("holiday");
+        const title = wk
+          ? `${DAY_ABBR[dow]}, ${d} ${MONTH_NAMES[month]} ${year} (Akhir Pekan)`
+          : hl
+            ? `${DAY_ABBR[dow]}, ${d} ${MONTH_NAMES[month]} ${year} (Libur — klik untuk batalkan)`
+            : `${DAY_ABBR[dow]}, ${d} ${MONTH_NAMES[month]} ${year} (Klik untuk tandai Libur)`;
+        headHtml += `<th class="${cls.join(" ")}" onclick="toggleHoliday(${d})" title="${title}">${d}<span class="day-abbr">${DAY_ABBR[dow]}</span></th>`;
+      }
+
+      if (showColH) {
+        headHtml += `<th class="col-ket" title="Total Hadir">H</th>`;
+      }
+      headHtml += `
+          <th class="col-ket" title="Total Izin">I</th>
+          <th class="col-ket" title="Total Sakit">S</th>
+          <th class="col-ket col-ket-last" title="Total Alpha">A</th>
+        </tr>
+      `;
+      document.getElementById("attHead").innerHTML = headHtml;
+
+      // Build table body
+      let grandH = 0, grandI = 0, grandS = 0, grandA = 0;
+      const colHCounts = Array(totalDays + 1).fill(0);
+      let bodyHtml = "";
+
+      if (state.dosen.length === 0) {
+        bodyHtml = `
+          <tr>
+            <td colspan="${2 + totalDays + ketCols}" class="empty-state">
+              Belum ada data dosen. Klik <b>➕ Tambah Dosen</b> di atas untuk mulai mengisi.
+            </td>
+            <td class="col-action no-print"></td>
+          </tr>
+        `;
+      } else {
+        state.dosen.forEach((ds, idx) => {
+          const rec = mData.records[ds.id] || {};
+          let cH = 0, cI = 0, cS = 0, cA = 0;
+
+          bodyHtml += `<tr>`;
+          bodyHtml += `<td class="cell-no">${idx + 1}</td>`;
+          bodyHtml += `
+            <td class="cell-nama" onclick="openDosenModal('${ds.id}')" title="Klik untuk edit nama atau paraf digital">
+              ${escapeHtml(ds.name)}
+              ${ds.sub ? `<span class="nama-sub">${escapeHtml(ds.sub)}</span>` : ""}
+            </td>
+          `;
+
+          for (let d = 1; d <= totalDays; d++) {
+            const st = rec[d] || "";
+            const wk = isWeekend(year, month, d);
+            const hl = mData.holidays.includes(d);
+            if (st === "H") { cH++; grandH++; colHCounts[d]++; }
+            if (st === "I") { cI++; grandI++; }
+            if (st === "S") { cS++; grandS++; }
+            if (st === "A") { cA++; grandA++; }
+
+            const cls = ["att-cell"];
+            if (wk) cls.push("weekend");
+            else if (hl) cls.push("holiday");
+            if (st) cls.push(`st-${st}`);
+
+            let content = "";
+            if (st === "H") {
+              if (displayMode === "H") content = "H";
+              else if (displayMode === "paraf" && ds.paraf) {
+                content = `<img class="paraf-img" src="${ds.paraf}" alt="Paraf" />`;
+              } else {
+                content = "✓";
+              }
+            } else if (st === "I" || st === "S" || st === "A") {
+              content = st;
+            }
+
+            bodyHtml += `<td class="${cls.join(" ")}" onclick="clickCell('${ds.id}', ${d})" title="${escapeHtml(ds.name)} — Tgl ${d} (${st || 'Kosong'})">${content}</td>`;
+          }
+
+          if (showColH) {
+            bodyHtml += `<td class="ket-cell ket-h ${cH === 0 ? 'ket-zero' : ''}">${cH}</td>`;
+          }
+          bodyHtml += `<td class="ket-cell ket-i ${cI === 0 ? 'ket-zero' : ''}">${cI}</td>`;
+          bodyHtml += `<td class="ket-cell ket-s ${cS === 0 ? 'ket-zero' : ''}">${cS}</td>`;
+          bodyHtml += `<td class="ket-cell ket-a col-ket-last ${cA === 0 ? 'ket-zero' : ''}">${cA}</td>`;
+
+          bodyHtml += `
+            <td class="col-action no-print">
+              <div class="row-actions">
+                <button class="icon-btn" onclick="fillRow('${ds.id}')" title="Tandai hadir semua hari kerja">✓</button>
+                <button class="icon-btn" onclick="moveDosen(${idx}, -1)" title="Naik" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                <button class="icon-btn" onclick="moveDosen(${idx}, 1)" title="Turun" ${idx === state.dosen.length - 1 ? 'disabled' : ''}>↓</button>
+                <button class="icon-btn del" onclick="deleteDosen('${ds.id}')" title="Hapus dosen">×</button>
+              </div>
+            </td>
+          `;
+          bodyHtml += `</tr>`;
+        });
+      }
+      document.getElementById("attBody").innerHTML = bodyHtml;
+
+      // Footer totals (screen only)
+      let footHtml = `<tr><td colspan="2" class="label-total">Hadir / Hari</td>`;
+      for (let d = 1; d <= totalDays; d++) {
+        const wk = isWeekend(year, month, d);
+        const hl = mData.holidays.includes(d);
+        const cls = wk ? "weekend" : (hl ? "holiday" : "");
+        const val = colHCounts[d];
+        footHtml += `<td class="${cls}" style="font-size:10px; ${val === 0 ? 'color:#64748b;font-weight:400;' : ''}">${val > 0 ? val : '-'}</td>`;
+      }
+      if (showColH) footHtml += `<td class="ket-h">${grandH}</td>`;
+      footHtml += `<td class="ket-i">${grandI}</td><td class="ket-s">${grandS}</td><td class="ket-a col-ket-last">${grandA}</td>`;
+      footHtml += `<td class="col-action no-print"></td></tr>`;
+      document.getElementById("attFoot").innerHTML = state.dosen.length > 0 ? footHtml : "";
+
+      // Stats cards
+      const expectedTotal = state.dosen.length * workingDays;
+      const pct = expectedTotal > 0 ? Math.min(100, Math.round((grandH / expectedTotal) * 1000) / 10) : 0;
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-card">
+          <span class="stat-label">Jumlah Dosen</span>
+          <span class="stat-value">${state.dosen.length}</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Hari Kerja</span>
+          <span class="stat-value">${workingDays}</span>
+        </div>
+        <div class="stat-card stat-h">
+          <span class="stat-label">Total Hadir (H)</span>
+          <span class="stat-value" style="color:#166534;">${grandH}</span>
+        </div>
+        <div class="stat-card stat-i">
+          <span class="stat-label">Izin (I)</span>
+          <span class="stat-value" style="color:#1d4ed8;">${grandI}</span>
+        </div>
+        <div class="stat-card stat-s">
+          <span class="stat-label">Sakit (S)</span>
+          <span class="stat-value" style="color:#c2410c;">${grandS}</span>
+        </div>
+        <div class="stat-card stat-a">
+          <span class="stat-label">Alpha (A)</span>
+          <span class="stat-value" style="color:#b91c1c;">${grandA}</span>
+        </div>
+        <div class="stat-card stat-pct">
+          <span class="stat-label">Persentase Hadir</span>
+          <span class="stat-value" style="color:#1b365d;">${pct}%</span>
+        </div>
+      `;
+    }
+
+    // ===== INTERACTIONS =====
+    function setBrush(b) {
+      state.ui.brush = b;
+      saveState();
+      render();
+    }
+
+    function onPeriodChange() {
+      const m = parseInt(document.getElementById("monthSelect").value, 10);
+      const y = parseInt(document.getElementById("yearInput").value, 10);
+      if (!isNaN(y) && y >= 2000 && y <= 2100) {
+        state.ui.month = m;
+        state.ui.year = y;
+        saveState();
+        render();
+      }
+    }
+
+    function shiftMonth(delta) {
+      let m = state.ui.month + delta;
+      let y = state.ui.year;
+      if (m < 0) { m = 11; y--; }
+      if (m > 11) { m = 0; y++; }
+      state.ui.month = m;
+      state.ui.year = y;
+      saveState();
+      render();
+    }
+
+    function onDisplayModeChange() {
+      state.ui.displayMode = document.getElementById("displayModeSelect").value;
+      saveState();
+      render();
+    }
+
+    function onToggleOpt() {
+      state.ui.showColH = document.getElementById("showColH").checked;
+      state.ui.showDayAbbr = document.getElementById("showDayAbbr").checked;
+      state.ui.showLegend = document.getElementById("showLegendPrint").checked;
+      saveState();
+      render();
+    }
+
+    function clickCell(dosenId, day) {
+      const mData = getMonthData(state.ui.year, state.ui.month);
+      if (!mData.records[dosenId]) mData.records[dosenId] = {};
+      const current = mData.records[dosenId][day] || "";
+      const brush = state.ui.brush;
+
+      let next = "";
+      if (brush === "cycle") {
+        const idx = STATUS_ORDER.indexOf(current);
+        next = STATUS_ORDER[(idx + 1) % STATUS_ORDER.length];
+      } else {
+        next = current === brush ? "" : brush;
+      }
+
+      if (next) mData.records[dosenId][day] = next;
+      else delete mData.records[dosenId][day];
+
+      saveState();
+      render();
+    }
+
+    function toggleHoliday(day) {
+      if (isWeekend(state.ui.year, state.ui.month, day)) {
+        showToast("Sabtu & Minggu otomatis ditandai akhir pekan.");
+        return;
+      }
+      const mData = getMonthData(state.ui.year, state.ui.month);
+      const idx = mData.holidays.indexOf(day);
+      if (idx >= 0) {
+        mData.holidays.splice(idx, 1);
+        showToast(`Tanggal ${day} dikembalikan sebagai hari kerja.`);
+      } else {
+        mData.holidays.push(day);
+        showToast(`Tanggal ${day} ditandai sebagai Hari Libur.`);
+      }
+      saveState();
+      render();
+    }
+
+    function fillRow(dosenId) {
+      const { year, month } = state.ui;
+      const mData = getMonthData(year, month);
+      if (!mData.records[dosenId]) mData.records[dosenId] = {};
+      const total = daysInMonth(year, month);
+      let count = 0;
+      for (let d = 1; d <= total; d++) {
+        if (!isWeekend(year, month, d) && !mData.holidays.includes(d)) {
+          if (!mData.records[dosenId][d]) {
+            mData.records[dosenId][d] = "H";
+            count++;
+          }
+        }
+      }
+      saveState();
+      render();
+      showToast(count > 0 ? `${count} hari kerja kosong diisi Hadir.` : "Semua hari kerja sudah terisi.");
+    }
+
+    function fillAllWorkingDays() {
+      if (state.dosen.length === 0) return;
+      const { year, month } = state.ui;
+      const mData = getMonthData(year, month);
+      const total = daysInMonth(year, month);
+      let count = 0;
+      state.dosen.forEach(ds => {
+        if (!mData.records[ds.id]) mData.records[ds.id] = {};
+        for (let d = 1; d <= total; d++) {
+          if (!isWeekend(year, month, d) && !mData.holidays.includes(d) && !mData.records[ds.id][d]) {
+            mData.records[ds.id][d] = "H";
+            count++;
+          }
+        }
+      });
+      saveState();
+      render();
+      showToast(count > 0 ? `${count} sel hari kerja kosong diisi Hadir.` : "Tidak ada sel hari kerja kosong.");
+    }
+
+    function clearCurrentMonth() {
+      const { year, month } = state.ui;
+      if (!confirm(`Kosongkan semua data kehadiran bulan ${MONTH_NAMES[month]} ${year}?`)) return;
+      const mData = getMonthData(year, month);
+      mData.records = {};
+      saveState();
+      render();
+      showToast("Data kehadiran bulan ini telah dikosongkan.");
+    }
+
+    function moveDosen(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= state.dosen.length) return;
+      const tmp = state.dosen[idx];
+      state.dosen[idx] = state.dosen[target];
+      state.dosen[target] = tmp;
+      saveState();
+      render();
+    }
+
+    function deleteDosen(id) {
+      const ds = state.dosen.find(d => d.id === id);
+      if (!ds) return;
+      if (!confirm(`Hapus dosen "${ds.name}" dari daftar hadir?`)) return;
+      state.dosen = state.dosen.filter(d => d.id !== id);
+      saveState();
+      render();
+      showToast("Dosen berhasil dihapus.");
+    }
+
+    // ===== MODALS =====
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // Dosen Modal & Paraf Canvas
+    function setupParafCanvas() {
+      const canvas = document.getElementById("parafCanvas");
+      const ctx = canvas.getContext("2d");
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (canvas.width / rect.width),
+          y: (clientY - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function start(e) {
+        e.preventDefault();
+        isDrawing = true;
+        lastPt = getPos(e);
+      }
+
+      function move(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        const pt = getPos(e);
+        ctx.strokeStyle = "#1e3a8a";
+        ctx.lineWidth = 2.6;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(lastPt.x, lastPt.y);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        lastPt = pt;
+        parafDirty = true;
+        parafTempData = "";
+        document.getElementById("parafStatus").textContent = "Paraf siap disimpan";
+      }
+
+      function end() {
+        isDrawing = false;
+        lastPt = null;
+      }
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", end);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      window.addEventListener("touchend", end);
+    }
+
+    function clearParafCanvas() {
+      const canvas = document.getElementById("parafCanvas");
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+      parafDirty = false;
+      parafTempData = "CLEAR";
+      document.getElementById("parafStatus").textContent = "Paraf dikosongkan";
+    }
+
+    function openDosenModal(id = "") {
+      const canvas = document.getElementById("parafCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      parafDirty = false;
+      parafTempData = "";
+
+      if (id) {
+        const ds = state.dosen.find(d => d.id === id);
+        if (!ds) return;
+        document.getElementById("dosenModalTitle").textContent = "Edit Data Dosen";
+        document.getElementById("dosenIdInput").value = ds.id;
+        document.getElementById("dosenNameInput").value = ds.name;
+        document.getElementById("dosenSubInput").value = ds.sub || "";
+        if (ds.paraf) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          };
+          img.src = ds.paraf;
+          document.getElementById("parafStatus").textContent = "Paraf tersimpan";
+        } else {
+          document.getElementById("parafStatus").textContent = "Gambar langsung di kotak atas";
+        }
+      } else {
+        document.getElementById("dosenModalTitle").textContent = "Tambah Dosen Baru";
+        document.getElementById("dosenIdInput").value = "";
+        document.getElementById("dosenNameInput").value = "";
+        document.getElementById("dosenSubInput").value = "";
+        document.getElementById("parafStatus").textContent = "Gambar langsung di kotak atas";
+      }
+      openModal("dosenModal");
+      setTimeout(() => document.getElementById("dosenNameInput").focus(), 50);
+    }
+
+    function handleParafFile(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const dataUrl = ev.target.result;
+        const canvas = document.getElementById("parafCanvas");
+        const ctx = canvas.getContext("2d");
+        const img = new Image();
+        img.onload = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+          parafDirty = true;
+          parafTempData = dataUrl;
+          document.getElementById("parafStatus").textContent = "Gambar paraf dimuat";
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveDosen() {
+      const id = document.getElementById("dosenIdInput").value;
+      const name = document.getElementById("dosenNameInput").value.trim();
+      const sub = document.getElementById("dosenSubInput").value.trim();
+      if (!name) {
+        alert("Nama dosen wajib diisi.");
+        return;
+      }
+
+      let parafValue;
+      if (parafTempData === "CLEAR") parafValue = "";
+      else if (parafDirty) {
+        parafValue = document.getElementById("parafCanvas").toDataURL("image/png");
+      }
+
+      if (id) {
+        const ds = state.dosen.find(d => d.id === id);
+        if (ds) {
+          ds.name = name;
+          ds.sub = sub;
+          if (parafValue !== undefined) ds.paraf = parafValue;
+        }
+        showToast("Data dosen diperbarui.");
+      } else {
+        const newId = "d_" + Date.now();
+        state.dosen.push({ id: newId, name, sub, paraf: parafValue || "" });
+        showToast("Dosen baru ditambahkan.");
+      }
+
+      saveState();
+      render();
+      closeModal("dosenModal");
+    }
+
+    // Settings Modal
+    function openSettingsModal() {
+      const mData = getMonthData(state.ui.year, state.ui.month);
+      document.getElementById("setTitle1").value = state.settings.title1;
+      document.getElementById("setTitle2").value = state.settings.title2;
+      document.getElementById("setCity").value = state.settings.city;
+      document.getElementById("setSignDate").value = mData.signDateOverride || "";
+      document.getElementById("setSignerRole").value = state.settings.signerRole;
+      document.getElementById("setSignerName").value = state.settings.signerName;
+      openModal("settingsModal");
+    }
+
+    function saveSettings() {
+      state.settings.title1 = document.getElementById("setTitle1").value.trim() || "DAFTAR HADIR DOSEN Dpk";
+      state.settings.title2 = document.getElementById("setTitle2").value.trim() || "UNIVERSITAS NURUL JADID PAITON PROBOLINGGO";
+      state.settings.city = document.getElementById("setCity").value.trim() || "Probolinggo";
+      state.settings.signerRole = document.getElementById("setSignerRole").value.trim();
+      state.settings.signerName = document.getElementById("setSignerName").value.trim();
+
+      const mData = getMonthData(state.ui.year, state.ui.month);
+      mData.signDateOverride = document.getElementById("setSignDate").value.trim();
+
+      saveState();
+      render();
+      closeModal("settingsModal");
+      showToast("Pengaturan dokumen disimpan.");
+    }
+
+    // Logo & Signature uploads
+    function triggerLogoUpload() { document.getElementById("logoFileInput").click(); }
+    function triggerSignatureUpload() { document.getElementById("sigFileInput").click(); }
+
+    function handleLogoFile(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.settings.logoData = ev.target.result;
+        saveState();
+        render();
+        showToast("Logo universitas berhasil diganti.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeLogo() {
+      state.settings.logoData = "";
+      saveState();
+      render();
+      showToast("Logo dikembalikan ke default.");
+    }
+
+    function handleSignatureFile(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.settings.sigData = ev.target.result;
+        saveState();
+        render();
+        showToast("Tanda tangan & stempel berhasil di-upload.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeSignature() {
+      state.settings.sigData = "";
+      saveState();
+      render();
+      showToast("Tanda tangan & stempel dihapus.");
+    }
+
+    // ===== EXPORTS =====
+    function colLetter(n) {
+      // 1-indexed -> A, B, ..., AA, AB
+      let s = "";
+      while (n > 0) {
+        const r = (n - 1) % 26;
+        s = String.fromCharCode(65 + r) + s;
+        n = Math.floor((n - 1) / 26);
+      }
+      return s;
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportExcel() {
+      const { year, month } = state.ui;
+      const totalDays = daysInMonth(year, month);
+      const mData = getMonthData(year, month);
+      const signDate = mData.signDateOverride || defaultSignDate(year, month);
+      const lastColLetter = colLetter(2 + totalDays); // C .. AG (for 31 days)
+      const totalCols = 2 + totalDays + 4; // NO, NAMA, 1..31, H, I, S, A
+
+      let html = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <!--[if gte mso 9]>
+          <xml>
+            <x:ExcelWorkbook>
+              <x:ExcelWorksheets>
+                <x:ExcelWorksheet>
+                  <x:Name>${MONTH_NAMES[month]} ${year}</x:Name>
+                  <x:WorksheetOptions>
+                    <x:PageSetup>
+                      <x:Layout x:Orientation="Landscape"/>
+                    </x:PageSetup>
+                    <x:DisplayGridlines/>
+                  </x:WorksheetOptions>
+                </x:ExcelWorksheet>
+              </x:ExcelWorksheets>
+            </x:ExcelWorkbook>
+          </xml>
+          <![endif]-->
+          <style>
+            table { border-collapse: collapse; font-family: Calibri, Arial, sans-serif; }
+            th, td { border: 1px solid #000000; text-align: center; vertical-align: middle; font-size: 10pt; }
+            .title { border: none; font-size: 12pt; font-weight: bold; text-align: center; }
+            .nama { text-align: left; padding-left: 6px; }
+            .wk { background-color: #FFC000; }
+            .hl { background-color: #FDE68A; }
+            .sig { border: none; text-align: left; font-family: "Times New Roman", serif; font-size: 11pt; }
+          </style>
+        </head>
+        <body>
+          <table>
+            <tr><td colspan="${totalCols}" class="title">${escapeHtml(state.settings.title1)}</td></tr>
+            <tr><td colspan="${totalCols}" class="title">${escapeHtml(state.settings.title2)}</td></tr>
+            <tr><td colspan="${totalCols}" class="title">BULAN ${MONTH_NAMES[month].toUpperCase()} ${year}</td></tr>
+            <tr><td colspan="${totalCols}" style="border:none; height:10px;"></td></tr>
+            <tr>
+              <th rowspan="2" style="width:36px;">NO</th>
+              <th rowspan="2" style="width:230px;">NAMA</th>
+              <th colspan="${totalDays}">TANGGAL</th>
+              <th colspan="4">KETERANGAN</th>
+            </tr>
+            <tr>
+      `;
+
+      for (let d = 1; d <= totalDays; d++) {
+        const wk = isWeekend(year, month, d);
+        const hl = mData.holidays.includes(d);
+        html += `<th class="${wk ? 'wk' : (hl ? 'hl' : '')}" style="width:24px;">${d}</th>`;
+      }
+      html += `<th style="width:28px;">H</th><th style="width:28px;">I</th><th style="width:28px;">S</th><th style="width:28px;">A</th></tr>`;
+
+      // Rows start at Excel row 7 (1-3 title, 4 spacer, 5-6 header)
+      state.dosen.forEach((ds, idx) => {
+        const r = 7 + idx;
+        const rec = mData.records[ds.id] || {};
+        let cH = 0, cI = 0, cS = 0, cA = 0;
+        html += `<tr style="height:28px;"><td>${idx + 1}</td><td class="nama">${escapeHtml(ds.name)}</td>`;
+        for (let d = 1; d <= totalDays; d++) {
+          const st = rec[d] || "";
+          if (st === "H") cH++;
+          if (st === "I") cI++;
+          if (st === "S") cS++;
+          if (st === "A") cA++;
+          const wk = isWeekend(year, month, d);
+          const hl = mData.holidays.includes(d);
+          html += `<td class="${wk ? 'wk' : (hl ? 'hl' : '')}">${st}</td>`;
+        }
+        html += `<td x:fmla='=COUNTIF(C${r}:${lastColLetter}${r},"H")'>${cH}</td>`;
+        html += `<td x:fmla='=COUNTIF(C${r}:${lastColLetter}${r},"I")'>${cI}</td>`;
+        html += `<td x:fmla='=COUNTIF(C${r}:${lastColLetter}${r},"S")'>${cS}</td>`;
+        html += `<td x:fmla='=COUNTIF(C${r}:${lastColLetter}${r},"A")'>${cA}</td>`;
+        html += `</tr>`;
+      });
+
+      html += `
+            <tr><td colspan="${totalCols}" style="border:none; height:14px;"></td></tr>
+            <tr><td colspan="6" class="sig">${escapeHtml(state.settings.city)}, ${escapeHtml(signDate)}</td></tr>
+            <tr><td colspan="6" class="sig">${escapeHtml(state.settings.signerRole)}</td></tr>
+            <tr><td colspan="6" class="sig" style="height:48px;"></td></tr>
+            <tr><td colspan="6" class="sig" style="font-weight:bold;">${escapeHtml(state.settings.signerName)}</td></tr>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const fname = `Daftar_Hadir_Dosen_${MONTH_NAMES[month]}_${year}.xls`;
+      downloadBlob("\uFEFF" + html, fname, "application/vnd.ms-excel;charset=utf-8");
+      showToast(`File ${fname} berhasil diunduh.`);
+    }
+
+    function exportCSV() {
+      const { year, month } = state.ui;
+      const totalDays = daysInMonth(year, month);
+      const mData = getMonthData(year, month);
+      const headers = ["NO", "NAMA"];
+      for (let d = 1; d <= totalDays; d++) headers.push(String(d));
+      headers.push("H", "I", "S", "A");
+
+      const rows = [headers.join(",")];
+      state.dosen.forEach((ds, idx) => {
+        const rec = mData.records[ds.id] || {};
+        let cH = 0, cI = 0, cS = 0, cA = 0;
+        const line = [idx + 1, `"${ds.name.replace(/"/g, '""')}"`];
+        for (let d = 1; d <= totalDays; d++) {
+          const st = rec[d] || "";
+          if (st === "H") cH++;
+          if (st === "I") cI++;
+          if (st === "S") cS++;
+          if (st === "A") cA++;
+          line.push(st);
+        }
+        line.push(cH, cI, cS, cA);
+        rows.push(line.join(","));
+      });
+
+      const fname = `Daftar_Hadir_Dosen_${MONTH_NAMES[month]}_${year}.csv`;
+      downloadBlob("\uFEFF" + rows.join("\r\n"), fname, "text/csv;charset=utf-8");
+      showToast(`File ${fname} berhasil diunduh.`);
+    }
+
+    function backupJSON() {
+      const fname = `Backup_Absensi_Dosen_UNUJA_${new Date().toISOString().slice(0, 10)}.json`;
+      downloadBlob(JSON.stringify(state, null, 2), fname, "application/json");
+      showToast("File backup JSON berhasil diunduh.");
+    }
+
+    function triggerImportJSON() {
+      document.getElementById("jsonFileInput").click();
+    }
+
+    function handleImportJSON(e) {
+      const file = e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data || !data.settings || !Array.isArray(data.dosen)) {
+            throw new Error("Format tidak valid");
+          }
+          state = data;
+          saveState();
+          document.getElementById("displayModeSelect").value = state.ui.displayMode || "check";
+          document.getElementById("showColH").checked = !!state.ui.showColH;
+          document.getElementById("showDayAbbr").checked = !!state.ui.showDayAbbr;
+          document.getElementById("showLegendPrint").checked = !!state.ui.showLegend;
+          render();
+          showToast("Data berhasil dipulihkan dari backup.");
+        } catch (err) {
+          alert("File backup JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // Close modals on backdrop click
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", e => {
+        if (e.target === bd) bd.classList.remove("open");
+      });
+    });
+
+    // ESC closes modals
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
+    // Enter saves dosen modal
+    document.getElementById("dosenNameInput").addEventListener("keydown", e => {
+      if (e.key === "Enter") saveDosen();
+    });
+
+    init();
+  </script>
+</body>
+</html>

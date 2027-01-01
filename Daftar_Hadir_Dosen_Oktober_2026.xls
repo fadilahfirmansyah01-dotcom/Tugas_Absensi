@@ -1,0 +1,114 @@
+﻿<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:x="urn:schemas-microsoft-com:office:excel"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="UTF-8" />
+  <!--[if gte mso 9]>
+  <xml>
+    <x:ExcelWorkbook>
+      <x:ExcelWorksheets>
+        <x:ExcelWorksheet>
+          <x:Name>Oktober 2026</x:Name>
+          <x:WorksheetOptions>
+            <x:PageSetup>
+              <x:Layout x:Orientation="Landscape"/>
+            </x:PageSetup>
+            <x:DisplayGridlines/>
+          </x:WorksheetOptions>
+        </x:ExcelWorksheet>
+      </x:ExcelWorksheets>
+    </x:ExcelWorkbook>
+  </xml>
+  <![endif]-->
+  <style>
+    table { border-collapse: collapse; font-family: Calibri, Arial, sans-serif; }
+    th, td { border: 1px solid #000000; text-align: center; vertical-align: middle; font-size: 10pt; }
+    .title { border: none; font-size: 12pt; font-weight: bold; text-align: center; }
+    .nama { text-align: left; padding-left: 6px; }
+    .wk { background-color: #FFC000; }
+    .sig { border: none; text-align: left; font-family: "Times New Roman", serif; font-size: 11pt; }
+  </style>
+</head>
+<body>
+  <table>
+    <tr><td colspan="37" class="title">DAFTAR HADIR DOSEN Dpk</td></tr>
+    <tr><td colspan="37" class="title">UNIVERSITAS NURUL JADID PAITON PROBOLINGGO</td></tr>
+    <tr><td colspan="37" class="title">BULAN OKTOBER 2026</td></tr>
+    <tr><td colspan="37" style="border:none; height:10px;"></td></tr>
+    <tr>
+      <th rowspan="2" style="width:36px;">NO</th>
+      <th rowspan="2" style="width:240px;">NAMA</th>
+      <th colspan="31">TANGGAL</th>
+      <th colspan="4">KETERANGAN</th>
+    </tr>
+    <tr>
+      <th style="width:24px;">1</th>
+      <th style="width:24px;">2</th>
+      <th class="wk" style="width:24px;">3</th>
+      <th class="wk" style="width:24px;">4</th>
+      <th style="width:24px;">5</th>
+      <th style="width:24px;">6</th>
+      <th style="width:24px;">7</th>
+      <th style="width:24px;">8</th>
+      <th style="width:24px;">9</th>
+      <th class="wk" style="width:24px;">10</th>
+      <th class="wk" style="width:24px;">11</th>
+      <th style="width:24px;">12</th>
+      <th style="width:24px;">13</th>
+      <th style="width:24px;">14</th>
+      <th style="width:24px;">15</th>
+      <th style="width:24px;">16</th>
+      <th class="wk" style="width:24px;">17</th>
+      <th class="wk" style="width:24px;">18</th>
+      <th style="width:24px;">19</th>
+      <th style="width:24px;">20</th>
+      <th style="width:24px;">21</th>
+      <th style="width:24px;">22</th>
+      <th style="width:24px;">23</th>
+      <th class="wk" style="width:24px;">24</th>
+      <th class="wk" style="width:24px;">25</th>
+      <th style="width:24px;">26</th>
+      <th style="width:24px;">27</th>
+      <th style="width:24px;">28</th>
+      <th style="width:24px;">29</th>
+      <th style="width:24px;">30</th>
+      <th class="wk" style="width:24px;">31</th>
+      <th style="width:28px;">H</th>
+      <th style="width:28px;">I</th>
+      <th style="width:28px;">S</th>
+      <th style="width:28px;">A</th>
+    </tr>
+    <tr style="height:28px;">
+      <td>1</td>
+      <td class="nama">Abdul Karim, S.Kom, M.T</td>
+      <td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td>
+      <td x:fmla='=COUNTIF(C7:AG7,"H")'>22</td>
+      <td x:fmla='=COUNTIF(C7:AG7,"I")'>0</td>
+      <td x:fmla='=COUNTIF(C7:AG7,"S")'>0</td>
+      <td x:fmla='=COUNTIF(C7:AG7,"A")'>0</td>
+    </tr>
+    <tr style="height:28px;">
+      <td>2</td>
+      <td class="nama">Anis Yusrotun Nadhiroh, S.Kom, M.MT</td>
+      <td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td><td class="wk"></td>
+      <td>H</td><td>H</td><td>H</td><td>H</td><td>H</td><td class="wk"></td>
+      <td x:fmla='=COUNTIF(C8:AG8,"H")'>22</td>
+      <td x:fmla='=COUNTIF(C8:AG8,"I")'>0</td>
+      <td x:fmla='=COUNTIF(C8:AG8,"S")'>0</td>
+      <td x:fmla='=COUNTIF(C8:AG8,"A")'>0</td>
+    </tr>
+    <tr><td colspan="37" style="border:none; height:14px;"></td></tr>
+    <tr><td colspan="6" class="sig">Probolinggo, 01 Nopember 2026</td></tr>
+    <tr><td colspan="6" class="sig">Dekan Teknik,</td></tr>
+    <tr><td colspan="6" class="sig" style="height:48px;"></td></tr>
+    <tr><td colspan="6" class="sig" style="font-weight:bold;">ZAINAL ARIFIN , M.Kom</td></tr>
+  </table>
+</body>
+</html>
